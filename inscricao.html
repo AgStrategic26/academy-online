@@ -33,7 +33,7 @@ footer{border-top:1px solid #333;padding:32px var(--g) 48px;color:var(--m);font-
 <div><div class="barra"><div class="logo">strategic<i>.</i>academy<small>escola de vendas</small></div><a href="./">Já sou aluno</a></div>
 <div class="g"><div><h1>12 módulos.<br>16 aulas ao vivo.<br><em>Uma turma exclusiva.</em></h1><p class="lead">Do planejamento da sua semana ao fechamento da venda, com correção do seu atendimento durante a turma.</p>
 <div class="fatos"><div><b>Terça e quinta</b>aulas ao vivo</div><div><b id="hr">20h</b>horário de Brasília</div><div><b id="ini">5 de janeiro</b>primeira aula</div></div></div>
-<div class="cx" id="cx" aria-live="polite"><p class="m">Carregando a inscrição.</p></div></div></div></header>
+<div class="cx" id="cx" aria-live="polite"><div class="preco"><strong>R$ 197</strong><span>pagamento único, no Pix ou no cartão</span></div><p class="m" id="ld">Carregando a inscrição.</p></div></div></div></header>
 <main>
 <section><div><h2>O que você vai trabalhar</h2><ol class="mods" id="mods"></ol></div></section>
 <section class="lar"><div><div><h2>O que está incluído</h2><a class="b" href="#cx" id="vai">Fazer minha inscrição</a></div><ul><li>16 aulas ao vivo, sempre às terças e quintas, às <span id="hr2">20h</span></li><li>Gravação das aulas na área do aluno</li><li>Aulas práticas com correção</li><li>Playbook e e-book da turma</li><li>Scripts e materiais de cada módulo</li><li>Suporte para tirar dúvidas</li></ul></div></section>
@@ -77,9 +77,9 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,#va
  else if('nova' in b.dataset){guarda();ped=null;form()}
  else if('senha' in b.dataset){b.disabled=true;try{const r=await api({acao:'senha',...ped});location.href='./#convite-'+r.token}catch(x){b.disabled=false;if(x.codigo===409)acompanha();else b.textContent='Não deu certo. Tocar de novo'}}});
 addEventListener('pageshow',e=>{if(e.persisted){ped=le();ped?acompanha():form()}});
-(async()=>{try{info=await api({acao:'info'})}catch{}
+(async()=>{if(ped)$('cx').innerHTML='<div class="st"><h2>Conferindo a sua inscrição</h2><p class="m">Leva alguns segundos.</p></div>';const jp=ped&&acompanha();try{info=await api({acao:'info'})}catch{}
  if(info?.hora){const t=info.hora.slice(0,5).replace(':','h').replace(/h00$/,'h').replace(/^0/,'');$('hr').textContent=$('hr2').textContent=t}
  if(info?.primeira)$('ini').textContent=new Date(info.primeira+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
- ped?acompanha():form()})();
+ if(!ped)form();else await jp})();
 }
 </script></body></html>
