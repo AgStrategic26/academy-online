@@ -3,9 +3,10 @@
 <title>Inscrição, turma online da Strategic Academy</title>
 <meta name="description" content="12 módulos e 16 aulas ao vivo para corretores de imóveis. Uma turma exclusiva, com 30 vagas.">
 <meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#0f0f0f"><meta name="robots" content="noindex">
-<meta property="og:title" content="Strategic Academy, turma online"><meta property="og:description" content="12 módulos e 16 aulas ao vivo para corretores. 30 vagas."><meta property="og:image" content="https://agstrategic26.github.io/academy-online/fotos/a10.jpg"><meta property="og:type" content="website">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<meta property="og:title" content="Seu 2027 começa agora"><meta property="og:description" content="Turma online da Strategic Academy para corretores: 12 módulos, 16 aulas ao vivo e 30 vagas."><meta property="og:image" content="https://agstrategic26.github.io/academy-online/fotos/convite.jpg"><meta property="og:image:width" content="1200"><meta property="og:image:height" content="630"><meta property="og:type" content="website">
+<link rel="preload" href="fontes/pj.woff2" as="font" type="font/woff2" crossorigin>
 <style>
+@font-face{font-family:"Plus Jakarta Sans";src:url(fontes/pj.woff2) format("woff2");font-weight:200 800;font-display:swap}
 :root{color-scheme:dark;--o:#FE7743;--m:#c4c4c4;--g:clamp(18px,5vw,72px)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:#0f0f0f;color:#fff;font:500 18px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
 h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.03em;text-wrap:balance}a{color:inherit}[hidden]{display:none!important}
@@ -15,7 +16,7 @@ h1,h2,h3,p{margin:0}h1,h2,h3{font-weight:800;line-height:1.05;letter-spacing:-.0
 .topo>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:52% 40%}.topo::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#0f0f0f8c,#0f0f0fb3 45%,#0f0f0f)}.topo>div{position:relative;z-index:1}
 .g{max-width:1240px;margin:0 auto;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:clamp(28px,5vw,80px);align-items:center;padding-top:44px}
 .barra{max-width:1240px;margin:auto;display:flex;justify-content:space-between;align-items:center;gap:16px}.barra a{font-weight:700;min-height:44px;display:flex;align-items:center}
-h1{font-size:clamp(42px,5.6vw,80px)}h1 em{font-style:normal;color:var(--o)}h2{font-size:clamp(30px,3.6vw,48px)}.lead{font-size:clamp(19px,1.6vw,23px);margin-top:24px;max-width:34ch}
+h2{font-size:clamp(30px,3.6vw,48px)}.g1{font-size:clamp(42px,5.6vw,80px)}.g1 em{font-style:normal;color:var(--o)}.lead{font-size:clamp(19px,1.6vw,23px);margin-top:24px;max-width:34ch}
 .fatos{display:grid;grid-template-columns:repeat(3,auto);justify-content:start;gap:14px clamp(20px,3vw,44px);margin-top:34px}.fatos b{display:block;font-size:clamp(24px,2.3vw,34px);line-height:1.1;letter-spacing:-.03em}
 .cx{background:#1a1a1af2;border:1px solid #ffffff29;border-radius:20px;padding:clamp(22px,2.6vw,34px)}
 .preco{background:var(--o);color:#111;border-radius:14px;padding:18px 20px;margin-bottom:20px}.preco strong{display:block;font-size:clamp(46px,4.6vw,64px);line-height:1;letter-spacing:-.05em;font-weight:800}.preco span{font-weight:700}
@@ -27,11 +28,22 @@ section{padding:clamp(48px,7vw,96px) var(--g)}section>div,footer>div{max-width:1
 .lar{background:var(--o);color:#111}.lar>div{display:grid;grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr);gap:32px clamp(28px,6vw,90px)}.lar ul{list-style:none;margin:0;padding:0}.lar li{padding:16px 0;border-top:2px solid #11111140;font-size:20px;font-weight:700}.lar li:first-child{border:0;padding-top:4px}.lar .b{background:#111;color:#fff;width:auto;margin-top:26px}
 .duv{display:grid;gap:26px 56px;grid-template-columns:1fr 1fr;margin-top:34px}.duv h3{font-size:21px;margin-bottom:8px;letter-spacing:-.02em;line-height:1.2}
 footer{border-top:1px solid #333;padding:32px var(--g) 48px;color:var(--m);font-size:16px}
-@media(max-width:900px){.g,.lar>div,.duv{grid-template-columns:minmax(0,1fr)}.g{padding-top:52px}.mods{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mods li{padding:14px}.mods b{font-size:56px}.mods span{font-size:18px}.topo{padding-top:24px}}
+.ano{position:relative;min-height:100dvh;padding:0;overflow:hidden;display:grid;background:#0b0b0b}.ano>img{position:absolute;top:0;right:0;width:62%;height:100%;object-fit:cover;object-position:44% 40%;animation:chega 2.6s cubic-bezier(.2,.7,.2,1) both}.ano::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0b0b0b 39%,#0b0b0b00 66%),linear-gradient(180deg,#0b0b0b80,#0b0b0b00 26%,#0b0b0b00 62%,#0b0b0bf2)}
+.ano .ln{position:relative;z-index:1;width:100%;max-width:none;margin:0;padding:32px var(--g) 40px;display:flex;flex-direction:column;justify-content:space-between;gap:24px}
+.ano h1{display:grid;font-size:clamp(40px,6.4vw,104px);line-height:.95;letter-spacing:-.045em}.ano h1>span{animation:sobe .8s cubic-bezier(.2,.7,.2,1) both}.ano h1>span:nth-child(3){animation-delay:1.5s}
+.ano .n{color:var(--o);font-size:min(25vw,46dvh);line-height:.86;letter-spacing:-.065em;margin:.02em 0 .05em -.04em;display:flex}.d{display:block;height:.86em;overflow:hidden;padding-right:.06em}.d>span{display:block;line-height:.86;animation:vira .9s .9s cubic-bezier(.7,0,.2,1) both}
+.pe{display:flex;justify-content:space-between;align-items:end;gap:24px 48px;margin-top:28px;animation:sobe .8s 1.8s both}.pe p{font-size:clamp(19px,1.7vw,25px);line-height:1.35;font-weight:700}.pe .b{width:auto;min-width:290px}
+@keyframes vira{from{transform:none}to{transform:translateY(-50%)}}@keyframes sobe{from{opacity:0;transform:translateY(28px)}}@keyframes chega{from{transform:scale(1.12)}}
+@media(prefers-reduced-motion:reduce){.ano *,.ano>img{animation-duration:.01s!important;animation-delay:0s!important}}
+@media(max-width:900px){.ano>img{width:100%;height:62%;object-position:46% 50%}.ano::after{background:linear-gradient(180deg,#0b0b0b99,#0b0b0b00 22%,#0b0b0b00 36%,#0b0b0b 61%)}.ano .ln{padding-top:24px;padding-bottom:28px}.ano h1{font-size:12.4vw}.ano .n{font-size:min(40vw,30dvh)}.pe p{font-size:min(4.15vw,24px)}.pe{display:grid;margin-top:20px}.pe .b{width:100%}
+.g,.lar>div,.duv{grid-template-columns:minmax(0,1fr)}.g{padding-top:52px}.mods{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}.mods li{padding:14px}.mods b{font-size:56px}.mods span{font-size:18px}.topo{padding-top:24px}}
 </style></head><body>
-<header class="topo"><img src="fotos/a10.jpg" alt="">
+<section class="ano" id="ano"><img src="fotos/ano.jpg" alt="Eduardo em aula com uma turma de corretores"><div class="ln"><div class="logo">strategic<i>.</i>academy<small>escola de vendas</small></div>
+<div><h1 aria-label="Seu 2027 começa agora."><span aria-hidden="true">Seu</span><span class="n" aria-hidden="true">202<span class="d"><span>6<br>7</span></span></span><span aria-hidden="true">começa agora.</span></h1>
+<div class="pe"><p>Primeira aula na terça, <span id="ini2">5 de janeiro</span>, às <span id="hr3">20h</span>.<br>30 corretores em uma turma exclusiva.</p><a class="b" href="#topo" id="ent">Quero a minha vaga</a></div></div></div></section>
+<header class="topo" id="topo"><img src="fotos/a10.jpg" alt="">
 <div><div class="barra"><div class="logo">strategic<i>.</i>academy<small>escola de vendas</small></div><a href="./">Já sou aluno</a></div>
-<div class="g"><div><h1>12 módulos.<br>16 aulas ao vivo.<br><em>Uma turma exclusiva.</em></h1><p class="lead">Do planejamento da sua semana ao fechamento da venda, com correção do seu atendimento durante a turma.</p>
+<div class="g"><div><h2 class="g1">12 módulos.<br>16 aulas ao vivo.<br><em>Uma turma exclusiva.</em></h2><p class="lead">Do planejamento da sua semana ao fechamento da venda, com correção do seu atendimento durante a turma.</p>
 <div class="fatos"><div><b>Terça e quinta</b>aulas ao vivo</div><div><b id="hr">20h</b>horário de Brasília</div><div><b id="ini">5 de janeiro</b>primeira aula</div></div></div>
 <div class="cx" id="cx" aria-live="polite"><div class="preco"><strong>R$ 197</strong><span>pagamento único, no Pix ou no cartão</span></div><p class="m" id="ld">Carregando a inscrição.</p></div></div></div></header>
 <main>
@@ -52,8 +64,8 @@ $('mods').innerHTML=NM.map((n,i)=>`<li><img src="fotos/m${i+1}.jpg" alt="" loadi
 const zap=t=>'https://wa.me/5521998932337?text='+encodeURIComponent(t);
 const api=async b=>{const r=await fetch('https://npoibronzggjhfbqbipb.supabase.co/functions/v1/inscricao',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(b)});const j=await r.json().catch(()=>({erro:'Algo deu errado. Tente de novo.'}));if(j.erro)throw Object.assign(new Error(j.erro),{claro:1,codigo:r.status});return j};
 const guarda=v=>{try{v?localStorage.setItem('inscricao',JSON.stringify(v)):localStorage.removeItem('inscricao')}catch{}},le=()=>{try{return JSON.parse(localStorage.getItem('inscricao'))}catch{return null}};
-let ped=null,info=null,tm,voltas=0;const P=new URLSearchParams(location.search);
-if(P.get('pedido')&&P.get('chave')){ped={pedido:P.get('pedido'),chave:P.get('chave')};guarda(ped);history.replaceState(null,'',location.pathname)}else ped=le();
+const vai=()=>{const m=matchMedia('(prefers-reduced-motion:reduce)').matches;(innerWidth<=900?$('cx'):$('topo')).scrollIntoView({behavior:m?'auto':'smooth',block:'start'})};let ped=null,info=null,tm,voltas=0;const P=new URLSearchParams(location.search);
+if(P.get('pedido')&&P.get('chave')){ped={pedido:P.get('pedido'),chave:P.get('chave')};guarda(ped);history.replaceState(null,'',location.pathname)}else ped=le();if(ped)$('ano').hidden=true;$('ent').onclick=e=>{e.preventDefault();vai()};
 const SEM='<a class="b s" target="_blank" rel="noopener" href="'+zap('Olá! Quero me inscrever na turma online da Strategic Academy.')+'">Falar no WhatsApp</a>';
 const form=(m='')=>{clearTimeout(tm);const c=$('cx');if(!info)return c.innerHTML=`<div class="st"><h2>Não consegui carregar</h2><p>Confira a internet e atualize a página, ou fale com a gente.</p>${SEM}</div>`;
  const pr=(info.preco/100).toLocaleString('pt-BR',{minimumFractionDigits:info.preco%100?2:0});
@@ -78,8 +90,8 @@ document.addEventListener('click',async e=>{const b=e.target.closest('button,#va
  else if('senha' in b.dataset){b.disabled=true;try{const r=await api({acao:'senha',...ped});location.href='./#convite-'+r.token}catch(x){b.disabled=false;if(x.codigo===409)acompanha();else b.textContent='Não deu certo. Tocar de novo'}}});
 addEventListener('pageshow',e=>{if(e.persisted){ped=le();ped?acompanha():form()}});
 (async()=>{if(ped)$('cx').innerHTML='<div class="st"><h2>Conferindo a sua inscrição</h2><p class="m">Leva alguns segundos.</p></div>';const jp=ped&&acompanha();try{info=await api({acao:'info'})}catch{}
- if(info?.hora){const t=info.hora.slice(0,5).replace(':','h').replace(/h00$/,'h').replace(/^0/,'');$('hr').textContent=$('hr2').textContent=t}
- if(info?.primeira)$('ini').textContent=new Date(info.primeira+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
+ if(info?.hora){const t=info.hora.slice(0,5).replace(':','h').replace(/h00$/,'h').replace(/^0/,'');$('hr').textContent=$('hr2').textContent=$('hr3').textContent=t}
+ if(info?.primeira)$('ini').textContent=$('ini2').textContent=new Date(info.primeira+'T12:00:00').toLocaleDateString('pt-BR',{day:'numeric',month:'long'});
  if(!ped)form();else await jp})();
 }
 </script></body></html>
