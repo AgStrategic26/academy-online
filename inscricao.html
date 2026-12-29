@@ -59,7 +59,7 @@ const form=(m='')=>{clearTimeout(tm);const c=$('cx');if(!info)return c.innerHTML
  const pr=(info.preco/100).toLocaleString('pt-BR',{minimumFractionDigits:info.preco%100?2:0});
  const cab=`<div class="preco"><strong>R$ ${pr}</strong><span>pagamento único, no Pix ou no cartão</span></div>`;
  if(!info.restam)return c.innerHTML=cab+`<div class="st"><h2>Turma completa</h2><p>As ${info.vagas} vagas já foram preenchidas. Fale com a gente para saber da próxima.</p>${SEM}</div>`;
- if(!info.aberta)return c.innerHTML=cab+`<div class="st"><h2>As inscrições abrem em breve</h2><p>Fale com a gente para saber quando a turma abrir.</p>${SEM}</div>`;
+ if(!info.aberta)return c.innerHTML=cab+`<div class="st"><h2>Garanta a sua vaga</h2><p>São ${info.vagas} vagas. Faça a sua inscrição pelo WhatsApp.</p>${SEM.replace("b s","b").replace("Falar no WhatsApp","Quero me inscrever")}</div>`;
  c.innerHTML=cab+`<form id="f">${m?`<p class="err">${h(m)}</p>`:''}<label for="n">Nome completo<input id="n" autocomplete="name" required minlength="3" maxlength="120"></label><label for="e">E-mail, que será o seu login<input id="e" type="email" autocomplete="email" required maxlength="200"></label><label for="w">WhatsApp com DDD<input id="w" type="tel" autocomplete="tel" required maxlength="20"></label><p class="err" id="er" role="alert" hidden></p><button class="b">Ir para o pagamento</button><p class="m" style="font-size:16px">Você escolhe Pix ou cartão na próxima tela, no Mercado Pago. ${info.restam<info.vagas?`Restam ${info.restam} de ${info.vagas} vagas.`:`São ${info.vagas} vagas.`}</p></form>`};
 const NOVA='<button class="b s" data-nova>Fazer outra inscrição</button>';
 const tela=r=>{const c=$('cx'),n=h(r.nome);c.innerHTML=`<div class="st">${{
