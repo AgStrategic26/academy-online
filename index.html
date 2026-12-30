@@ -3,6 +3,7 @@
 <title>Strategic Academy, área do aluno</title><meta name="robots" content="noindex"><meta name="referrer" content="strict-origin-when-cross-origin"><meta name="theme-color" content="#0f0f0f">
 <meta name="description" content="Área do aluno da turma online da Strategic Academy.">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@500;700;800&display=swap">
+<link rel="preconnect" href="https://npoibronzggjhfbqbipb.supabase.co" crossorigin>
 <style>
 :root{color-scheme:dark;--o:#FE7743;--bg:#0f0f0f;--s:#1a1a1a;--s2:#262626;--l:#3a3a3a;--m:#bdbdbd;--g:clamp(16px,3.4vw,52px)}
 *{box-sizing:border-box;min-width:0}body{margin:0;background:var(--bg);color:#fff;font:500 17px/1.5 "Plus Jakarta Sans",system-ui,sans-serif;overflow-x:clip}
@@ -53,7 +54,7 @@ dialog{background:var(--s);color:#fff;border:1px solid var(--l);border-radius:16
 <script src="supabase.js"></script>
 <script>
 {
-const sb=supabase.createClient('https://npoibronzggjhfbqbipb.supabase.co','sb_publishable_ACY2J3ePo6StklLkCjtS-g_TxO-mwpn',{global:{fetch:(u,o={})=>{const c=new AbortController(),x=setTimeout(()=>c.abort(),12000);o.signal?.addEventListener('abort',()=>c.abort());return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(x))}}});
+const sb=supabase.createClient('https://npoibronzggjhfbqbipb.supabase.co','sb_publishable_ACY2J3ePo6StklLkCjtS-g_TxO-mwpn',{global:{fetch:(u,o={})=>{const c=new AbortController(),x=setTimeout(()=>c.abort(),45000);o.signal?.addEventListener('abort',()=>c.abort());return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(x))}}});
 const ZAP='5521998932337';
 const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LOGO='<div class="logo">strategic<i>.</i>academy<small>escola de vendas</small></div>';
@@ -134,7 +135,7 @@ document.addEventListener('input',e=>{if(e.target.id==='bus'){busca=e.target.val
 document.addEventListener('submit',async e=>{e.preventDefault();if(ocup)return;const f=e.target,i=f.dataset.i,V=x=>$(x).value.trim(),b=f.querySelector('.p');
 const ruim=[...f.querySelectorAll('input[type=url]')].find(x=>x.value.trim()&&!url(x.value.trim()));if(ruim){ruim.focus();return avisa('O link precisa começar com https://')}
 ocup=true;b.disabled=true;try{
-if(f.id==='fl'){const{error}=await sb.auth.signInWithPassword({email:V('le').toLowerCase(),password:$('ls').value});if(error)avisa(error.status===400?'E-mail ou senha incorretos.':'A sua internet não chegou até a Academy. Troque de rede e tente de novo.');else await entra()}
+if(f.id==='fl'){b.textContent='Entrando';const{error}=await sb.auth.signInWithPassword({email:V('le').toLowerCase(),password:$('ls').value});if(error)avisa(error.status===400?'E-mail ou senha incorretos.':'A sua internet não chegou até a Academy. Troque de rede e tente de novo.');else await entra()}
 if(f.id==='fs'){const s=$('s1').value;if(s!==$('s2').value)avisa('As duas senhas estão diferentes.');else{const r=await api({acao:'usar',token:location.hash.slice(9),senha:s});history.replaceState(null,'',location.pathname);const{error}=await sb.auth.signInWithPassword({email:r.email,password:s});if(error)login('Senha criada. Entre com o seu e-mail.');else await entra()}}
 if(f.id==='fd'){await q(sb.from('duvidas').insert({pergunta:V('dq'),modulo_id:+$('dm').value}));await volta();avisa('Dúvida enviada')}
 if(f.id==='ft'){await q(sb.from('turmas').update({hora:V('th')||null}).eq('id',D.turma.id));await volta();avisa('Horário salvo')}
@@ -142,8 +143,8 @@ if(f.id==='fn'){const a={nome:V('nn'),email:V('ne'),whatsapp:V('nw')},r=await ap
 if(f.id==='fe'){const m=D.mod[+i],w=[sb.from('modulos').update({nome:V('e0'),resumo:V('e1')}).eq('id',m.id)];m.aulas.forEach((a,k)=>w.push(sb.from('aulas').update({titulo:V('at'+k),dia:V('ad'+k)||null}).eq('id',a.id),sb.from('aula_links').upsert({aula_id:a.id,link_ao_vivo:V('av'+k)||null,link_gravacao:V('ag'+k)||null})));m.mat.forEach((x,k)=>w.push(poeLink(x.id,V('ml'+k))));await Promise.all(w.map(q));fecha();await volta();avisa('Módulo salvo')}
 if(f.id==='fg'){await q(poeLink(+i,V('gl')));fecha();await volta();avisa('Material salvo')}
 if(f.id==='fr'){await q(sb.from('duvidas').update({resposta:V('rr'),respondido_em:new Date().toISOString()}).eq('id',+i));fecha();await volta();avisa('Resposta enviada')}
-}catch(x){x.claro?avisa(x.message):falha(x)}finally{ocup=false;b.disabled=false}});
-const semRede=()=>{$('root').innerHTML=cartao('Sem conexão com a Academy',`<p>A sua internet não está conseguindo chegar até aqui. Troque de rede, do Wi-Fi para os dados do celular ou o contrário, e tente de novo.</p><button class="b p" onclick="location.reload()" style="width:100%;margin:18px 0">Tentar de novo</button>${ajuda.replace('Esqueci minha senha ou não tenho acesso','Falar no WhatsApp')}`)};
+}catch(x){x.claro?avisa(x.message):falha(x)}finally{ocup=false;b.disabled=false;if(b.textContent==='Entrando')b.textContent='Entrar'}});
+const semRede=()=>{$('root').innerHTML=cartao('Conexão lenta',`<p>A sua internet está demorando para chegar até a Academy. Espere mais alguns segundos, que esta tela abre sozinha. Se não abrir, troque o Wi-Fi pelos dados do celular.</p><button class="b p" onclick="location.reload()" style="width:100%;margin:18px 0">Tentar de novo</button>${ajuda.replace('Esqueci minha senha ou não tenho acesso','Falar no WhatsApp')}`)};
 const espera=setTimeout(()=>{if($('carga'))semRede()},10000);
 const inicia=()=>location.hash.startsWith('#convite-')?sb.auth.signOut({scope:'local'}).then(cria):entra().catch(x=>{console.error(x);semRede()});
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#convite-'))inicia()});
