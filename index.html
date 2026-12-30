@@ -104,7 +104,7 @@ const abre=x=>{$('dlg').innerHTML=x;if(!$('dlg').open)$('dlg').showModal()},fech
 const FE='<button type="button" class="b" data-x>Cancelar</button>';
 const mostraLink=(a,tk)=>{const l=location.origin+location.pathname+'#convite-'+tk,f=(a.whatsapp||'').replace(/\D/g,''),z=f.length>=10&&f.length<=11?'55'+f:f,tx=`Olá, ${a.nome.split(' ')[0]}! Seu acesso à Strategic Academy está pronto. Crie a sua senha neste link: ${l}\n\nEle vale por 3 dias e só funciona uma vez.`;abre(`<h2 id="dt">Link de acesso de ${h(a.nome)}</h2><p style="margin:12px 0">Mande este link para o aluno criar a senha. Vale por 3 dias e só funciona uma vez.</p><label for="lk">Link<input id="lk" readonly value="${h(l)}"></label><div class="row" style="margin-top:16px"><a class="b p" style="text-decoration:none" target="_blank" rel="noopener" href="https://wa.me/${z}?text=${encodeURIComponent(tx)}">Mandar no WhatsApp</a><button class="b" data-cop>Copiar link</button><button class="b" data-x>Fechar</button></div>`)};
 async function entra(m){
- const{data}=await sb.auth.getSession();if(!data.session)return login(m);
+ const{data,error}=await sb.auth.getSession();if(error&&(!error.status||error.status>=500))throw error;if(!data.session)return login(m);
  const p=await q(sb.from('perfis').select().eq('id',data.session.user.id).maybeSingle());
  const venceu=p&&p.papel!=='gestor'&&p.expira_em&&p.expira_em<hoje();
  if(!p||p.status!=='ativo'||venceu){await sb.auth.signOut();return login(venceu?'Seu período de acesso terminou. Fale com a Academy.':'Seu acesso está bloqueado. Fale com a Academy.')}
@@ -134,7 +134,7 @@ document.addEventListener('input',e=>{if(e.target.id==='bus'){busca=e.target.val
 document.addEventListener('submit',async e=>{e.preventDefault();if(ocup)return;const f=e.target,i=f.dataset.i,V=x=>$(x).value.trim(),b=f.querySelector('.p');
 const ruim=[...f.querySelectorAll('input[type=url]')].find(x=>x.value.trim()&&!url(x.value.trim()));if(ruim){ruim.focus();return avisa('O link precisa começar com https://')}
 ocup=true;b.disabled=true;try{
-if(f.id==='fl'){const{error}=await sb.auth.signInWithPassword({email:V('le').toLowerCase(),password:$('ls').value});if(error)avisa(error.status===400?'E-mail ou senha incorretos.':'Não consegui entrar. Tente de novo em instantes.');else await entra()}
+if(f.id==='fl'){const{error}=await sb.auth.signInWithPassword({email:V('le').toLowerCase(),password:$('ls').value});if(error)avisa(error.status===400?'E-mail ou senha incorretos.':'A sua internet não chegou até a Academy. Troque de rede e tente de novo.');else await entra()}
 if(f.id==='fs'){const s=$('s1').value;if(s!==$('s2').value)avisa('As duas senhas estão diferentes.');else{const r=await api({acao:'usar',token:location.hash.slice(9),senha:s});history.replaceState(null,'',location.pathname);const{error}=await sb.auth.signInWithPassword({email:r.email,password:s});if(error)login('Senha criada. Entre com o seu e-mail.');else await entra()}}
 if(f.id==='fd'){await q(sb.from('duvidas').insert({pergunta:V('dq'),modulo_id:+$('dm').value}));await volta();avisa('Dúvida enviada')}
 if(f.id==='ft'){await q(sb.from('turmas').update({hora:V('th')||null}).eq('id',D.turma.id));await volta();avisa('Horário salvo')}
