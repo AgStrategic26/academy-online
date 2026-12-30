@@ -53,7 +53,7 @@ dialog{background:var(--s);color:#fff;border:1px solid var(--l);border-radius:16
 <script src="supabase.js"></script>
 <script>
 {
-const sb=supabase.createClient('https://npoibronzggjhfbqbipb.supabase.co','sb_publishable_ACY2J3ePo6StklLkCjtS-g_TxO-mwpn');
+const sb=supabase.createClient('https://npoibronzggjhfbqbipb.supabase.co','sb_publishable_ACY2J3ePo6StklLkCjtS-g_TxO-mwpn',{global:{fetch:(u,o={})=>{const c=new AbortController(),x=setTimeout(()=>c.abort(),12000);o.signal?.addEventListener('abort',()=>c.abort());return fetch(u,{...o,signal:c.signal}).finally(()=>clearTimeout(x))}}});
 const ZAP='5521998932337';
 const $=i=>document.getElementById(i),h=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
 const LOGO='<div class="logo">strategic<i>.</i>academy<small>escola de vendas</small></div>';
@@ -143,7 +143,9 @@ if(f.id==='fe'){const m=D.mod[+i],w=[sb.from('modulos').update({nome:V('e0'),res
 if(f.id==='fg'){await q(poeLink(+i,V('gl')));fecha();await volta();avisa('Material salvo')}
 if(f.id==='fr'){await q(sb.from('duvidas').update({resposta:V('rr'),respondido_em:new Date().toISOString()}).eq('id',+i));fecha();await volta();avisa('Resposta enviada')}
 }catch(x){x.claro?avisa(x.message):falha(x)}finally{ocup=false;b.disabled=false}});
-const inicia=()=>location.hash.startsWith('#convite-')?sb.auth.signOut({scope:'local'}).then(cria):entra().catch(x=>{console.error(x);login('Não consegui carregar. Confira a internet e tente de novo.')});
+const semRede=()=>{$('root').innerHTML=cartao('Sem conexão com a Academy',`<p>A sua internet não está conseguindo chegar até aqui. Troque de rede, do Wi-Fi para os dados do celular ou o contrário, e tente de novo.</p><button class="b p" onclick="location.reload()" style="width:100%;margin:18px 0">Tentar de novo</button>${ajuda.replace('Esqueci minha senha ou não tenho acesso','Falar no WhatsApp')}`)};
+const espera=setTimeout(()=>{if($('carga'))semRede()},10000);
+const inicia=()=>location.hash.startsWith('#convite-')?sb.auth.signOut({scope:'local'}).then(cria):entra().catch(x=>{console.error(x);semRede()});
 addEventListener('hashchange',()=>{if(location.hash.startsWith('#convite-'))inicia()});
 inicia();
 }
